@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: mysql_container
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root123       # senha do root
+      MYSQL_DATABASE: meu_banco         # banco que será criado automaticamente
+      MYSQL_USER: usuario               # usuário que vai acessar o banco
+      MYSQL_PASSWORD: senha123          # senha do usuário
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+
+volumes:
+  db_data:
